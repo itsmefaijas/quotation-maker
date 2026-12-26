@@ -1,0 +1,1 @@
+{ "name": "quotation-maker", "version": "1.0.0", "description": "Quotation maker with VAT and amount in words", "license": "MIT", "author": "Faijas Thacharakkal", "private": true, "scripts": { "test": "node --test" } }

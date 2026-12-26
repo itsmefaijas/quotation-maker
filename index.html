@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quotation Maker with VAT (OMR, AED and more)</title>
+  <meta name="description" content="Make a clean price quotation with 5% VAT, discount, amount in words in English and Arabic, and print it to PDF. Free, private, no sign-up.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top"><h1>Quotation Maker</h1><button type="button" id="printTop">Print / Save PDF</button></header>
+  <main class="layout">
+    <section class="editor">
+      <div class="card">
+        <h2>Your business</h2>
+        <label class="field"><span>Business name</span><input id="sName" placeholder="Your Company LLC"></label>
+        <label class="field"><span>Details (address, phone, email, VAT number)</span><textarea id="sInfo" placeholder="Sohar, Oman&#10;+968 …&#10;VATIN OM…"></textarea></label>
+        <label class="field"><span>Logo (stays on this device)</span><input type="file" id="logo" accept="image/*"></label>
+      </div>
+      <div class="card">
+        <h2>Quotation</h2>
+        <div class="row">
+          <label class="field"><span>Number</span><input id="qNo"></label>
+          <label class="field"><span>Date</span><input type="date" id="qDate"></label>
+        </div>
+        <div class="row">
+          <label class="field"><span>Valid until</span><input type="date" id="qValid"></label>
+          <label class="field"><span>Currency</span><select id="cur"><option>OMR</option><option>AED</option><option>SAR</option><option>QAR</option><option>BHD</option><option>KWD</option><option>USD</option></select></label>
+        </div>
+        <div class="row">
+          <label class="field"><span>VAT %</span><input type="number" id="vat" value="5" min="0" step="0.01"></label>
+          <label class="field"><span>Discount %</span><input type="number" id="disc" value="0" min="0" max="100" step="0.01"></label>
+        </div>
+        <label class="field"><span>Client</span><textarea id="client" placeholder="Client name&#10;Address"></textarea></label>
+      </div>
+      <div class="card items-ed">
+        <h2>Items</h2>
+        <div class="it muted"><span>Description</span><span>Qty</span><span>Unit price</span><span title="VAT exempt">0%</span><span></span></div>
+        <div id="items"></div>
+        <div class="actions"><button type="button" id="add">Add item</button></div>
+      </div>
+      <div class="card">
+        <label class="field"><span>Terms and notes</span><textarea id="terms">Payment: 50% advance, balance on delivery.&#10;Prices are valid until the date above.</textarea></label>
+        <div class="actions"><button type="button" id="new">New quotation</button><button type="button" id="print">Print / Save PDF</button></div>
+      </div>
+    </section>
+    <section><div class="doc" id="doc"></div></section>
+  </main>
+  <footer>Built by Faijas Thacharakkal · <a href="https://github.com/itsmefaijas/quotation-maker">Source on GitHub</a> · MIT</footer>
+  <script src="words.js"></script>
+  <script src="quote.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
