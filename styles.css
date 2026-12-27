@@ -111,3 +111,23 @@ textarea{width:100%;min-height:4rem;padding:.6rem;border:1px solid var(--line);b
 .doc .words{background:#f3f7fb;padding:.6rem;border-radius:6px;margin:.8rem 0}
 .doc .pre{white-space:pre-wrap}
 @media print{@page{size:A4;margin:12mm}.editor,.top,footer{display:none!important}.layout{display:block}.doc{box-shadow:none;padding:0}main{padding:0;max-width:none}}
+
+/* v3 features */
+.items-ed .it{grid-template-columns:4rem 4rem 5.5rem 3.6rem auto auto}
+.items-ed .it .d{grid-column:1/-1}
+.items-ed .it.head .d{grid-column:1/-1}
+.items-ed .it.head{font-size:.78rem}
+.small{font-size:.85rem}
+.check{display:flex;align-items:center;gap:.5rem;margin:.4rem 0}.check input{width:auto}
+.btnlink{display:inline-flex;align-items:center;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:var(--r-sm);padding:.78rem 1.3rem;font-weight:650;text-decoration:none;cursor:pointer}
+.btnlink:hover{border-color:var(--blue);color:var(--blue)}
+.doc .head{border-bottom-color:var(--acc,#1E9FE6)}
+.doc table th{background:var(--acc,#0B1F33)}
+.doc table th small{font-weight:400;opacity:.85}
+.doc .arh{font-size:1.1rem;font-weight:700;margin-bottom:.3rem}
+.doc .signs{display:flex;gap:2rem;margin-top:2.5rem}.doc .signs div{flex:1}.doc .signs span{display:block;border-bottom:1px solid #999;height:2.2rem}.doc .signs small{color:#555}
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin-bottom:.8rem}.pp{border:1px solid var(--line);border-radius:var(--r-sm);padding:.5rem;text-align:center}.pp b{display:block;font-size:1.3rem}.pp span{font-size:.8rem;color:var(--muted)}.pp small{display:block;font-size:.72rem;color:var(--muted)}
+.pp.accepted{border-color:var(--ok)}.pp.declined{border-color:var(--err)}
+@media (max-width:560px){.pipe{grid-template-columns:repeat(2,1fr)}}
+.saved{list-style:none;padding:0;margin:.5rem 0}.saved li{display:flex;gap:.4rem;align-items:center;border-bottom:1px solid var(--line);padding:.5rem 0}.saved li div{flex:1;min-width:0}
+.saved button{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:.35rem .6rem;cursor:pointer}.saved .tag{display:block;color:var(--muted)}

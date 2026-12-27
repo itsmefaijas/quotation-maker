@@ -27,13 +27,17 @@
         <label class="field"><span>Logo (stays on this device)</span><input type="file" id="logo" accept="image/*"></label>
       </div>
       <div class="card">
-        <h2>Quotation</h2>
+        <h2>Document</h2>
+        <div class="row">
+          <label class="field"><span>Type</span><select id="kind"><option value="quote">Quotation</option><option value="proforma">Proforma invoice</option><option value="invoice">Tax invoice</option></select></label>
+          <label class="field"><span>Status</span><select id="status"><option value="draft">Draft</option><option value="sent">Sent</option><option value="accepted">Accepted</option><option value="declined">Declined</option></select></label>
+        </div>
         <div class="row">
           <label class="field"><span>Number</span><input id="qNo"></label>
           <label class="field"><span>Date</span><input type="date" id="qDate"></label>
         </div>
         <div class="row">
-          <label class="field"><span>Valid until</span><input type="date" id="qValid"></label>
+          <label class="field"><span id="validLbl">Valid until</span><input type="date" id="qValid"></label>
           <label class="field"><span>Currency</span><select id="cur"><option>OMR</option><option>AED</option><option>SAR</option><option>QAR</option><option>BHD</option><option>KWD</option><option>USD</option></select></label>
         </div>
         <div class="row">
@@ -44,13 +48,40 @@
       </div>
       <div class="card items-ed">
         <h2>Items</h2>
-        <div class="it muted"><span>Description</span><span>Qty</span><span>Unit price</span><span title="VAT exempt">0%</span><span></span></div>
+        <div class="it head muted"><span class="d">Description</span><span>Qty</span><span>Unit</span><span>Unit price</span><span>Disc %</span><span title="VAT exempt">0% VAT</span><span></span></div>
         <div id="items"></div>
+        <datalist id="lib"></datalist>
+        <p class="muted small">Items you have used before are suggested as you type, with their last price.</p>
         <div class="actions"><button type="button" id="add">Add item</button></div>
       </div>
       <div class="card">
+        <label class="field"><span>Bank details (shown on the document)</span><textarea id="bank" placeholder="Bank name&#10;Account name&#10;IBAN"></textarea></label>
+        <div class="row">
+          <label class="field"><span>Prepared by</span><input id="prep" placeholder="Name"></label>
+          <label class="field"><span>Accent colour</span><input type="color" id="acc" value="#1E9FE6"></label>
+        </div>
+        <label class="check"><input type="checkbox" id="bi"> Arabic headings beside English</label>
+        <label class="check"><input type="checkbox" id="sign" checked> Signature lines at the bottom</label>
         <label class="field"><span>Terms and notes</span><textarea id="terms">Payment: 50% advance, balance on delivery.&#10;Prices are valid until the date above.</textarea></label>
-        <div class="actions"><button type="button" id="new">New quotation</button><button type="button" id="print">Print / Save PDF</button></div>
+        <div class="actions"><button type="button" id="saveDoc">Save to my list</button><button type="button" id="new">New quotation</button><button type="button" id="print">Print / Save PDF</button></div>
+        <div class="actions">
+          <button type="button" id="toInv">Make tax invoice from this</button><button type="button" id="toPro">Make proforma from this</button><button type="button" id="dup">Duplicate</button>
+        </div>
+        <div class="actions">
+          <button type="button" id="copyTxt">Copy as text</button><a class="btnlink" id="wa" href="#" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" id="csv">Items as CSV</button>
+        </div>
+        <p class="muted small" id="saveNote"></p>
+      </div>
+      <div class="card">
+        <h2>My quotations and invoices</h2>
+        <div class="pipe" id="pipe"></div>
+        <div class="row">
+          <label class="field"><span>Search</span><input type="search" id="lq" placeholder="Number, client or item"></label>
+          <label class="field"><span>Status</span><select id="ls"><option value="">All</option><option value="draft">Draft</option><option value="sent">Sent</option><option value="accepted">Accepted</option><option value="declined">Declined</option></select></label>
+        </div>
+        <ul class="saved" id="saved"></ul>
+        <div class="actions"><button type="button" id="backup">Download backup (.json)</button><label class="btnlink">Restore backup<input type="file" id="restore" accept=".json,application/json" hidden></label></div>
+        <p class="muted small">Everything is kept in this browser only. Download a backup to move it to another device.</p>
       </div>
     </section>
     <section><div class="doc" id="doc"></div></section>
