@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const Q = require('../quote.js');
 
-test('OMR totals with 5% VAT', () => {
+test('RO (Omani rial) totals with 5% VAT', () => {
   const t = Q.totals({ currency: 'OMR', vatPercent: 5, items: [
     { description: 'Website design', qty: 1, unitPrice: 250 },
     { description: 'Hosting (months)', qty: 12, unitPrice: 4.5 }
@@ -62,7 +62,7 @@ test('convert to invoice, text and CSV, days left', () => {
   const inv = Q.convert(rec('Q-2027-0001'), 'invoice', [{ qNo: 'INV-2027-0004' }]);
   assert.equal(inv.qNo, 'INV-2027-0005'); assert.equal(inv.kind, 'invoice'); assert.equal(inv.from, 'Q-2027-0001'); assert.equal(inv.items.length, 2);
   assert.equal(Q.convert(rec('Q-1'), 'proforma', []).qNo, 'PI-2027-0001');
-  const txt = Q.asText(rec('Q-2027-0001')); assert.match(txt, /Quotation Q-2027-0001 from Faijas Web/); assert.match(txt, /2\. Hosting · 12 months × 4\.500 = OMR 54\.000/); assert.match(txt, /Total: OMR 319\.200/);
+  const txt = Q.asText(rec('Q-2027-0001')); assert.match(txt, /Quotation Q-2027-0001 from Faijas Web/); assert.match(txt, /2\. Hosting · 12 months × 4\.500 = RO 54\.000/); assert.match(txt, /Total: RO 319\.200/);
   const csv = Q.itemsCsv(rec('Q-1')).trim().split('\n'); assert.equal(csv[0], 'description,qty,unit,unit_price,net,vat'); assert.equal(csv[1], 'Website design,1,,250.000,250.000,12.500');
   assert.equal(Q.daysLeft('2027-01-19', '2027-01-05'), 14); assert.equal(Q.daysLeft('2027-01-01', '2027-01-05'), -4);
 });

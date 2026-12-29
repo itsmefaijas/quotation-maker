@@ -66,7 +66,7 @@
   }
 
   function update() {
-    var cur = $('cur').value;
+    var cur = $('cur').value, curL = Quote.label(cur);
     var t = Quote.totals({ currency: cur, vatPercent: $('vat').value, discountPercent: $('disc').value, items: state.items });
     var s = function (m) { return Quote.show(m, t.decimals); };
     var doc = $('doc'); doc.innerHTML = ''; doc.style.setProperty('--acc', $('acc').value || '#1E9FE6');
@@ -100,10 +100,10 @@
     tbl.appendChild(tb); tbl.style.margin = '1rem 0'; doc.appendChild(tbl);
     var sum = el('div', null, 'sum');
     function line(k, v, cls) { var d = el('div', null, cls); d.appendChild(el('span', k)); d.appendChild(el('span', v)); sum.appendChild(d); }
-    line(L('Subtotal', 'المجموع'), cur + ' ' + s(t.gross));
-    if (t.discount) line(L('Discount', 'الخصم') + (Number($('disc').value) && !anyDisc ? ' (' + $('disc').value + '%)' : ''), '− ' + cur + ' ' + s(t.discount));
-    line(L('VAT', 'ضريبة القيمة المضافة') + ' (' + ($('vat').value || 0) + '%)', cur + ' ' + s(t.vat));
-    line(L('Total', 'الإجمالي'), cur + ' ' + s(t.total), 'grand');
+    line(L('Subtotal', 'المجموع'), curL + ' ' + s(t.gross));
+    if (t.discount) line(L('Discount', 'الخصم') + (Number($('disc').value) && !anyDisc ? ' (' + $('disc').value + '%)' : ''), '− ' + curL + ' ' + s(t.discount));
+    line(L('VAT', 'ضريبة القيمة المضافة') + ' (' + ($('vat').value || 0) + '%)', curL + ' ' + s(t.vat));
+    line(L('Total', 'الإجمالي'), curL + ' ' + s(t.total), 'grand');
     doc.appendChild(sum);
     if (AmountWords.CURRENCIES[cur] && t.total >= 0) {
       try {
@@ -130,7 +130,7 @@
     Quote.STATUSES.forEach(function (st) {
       var p = pipe[st], d = el('div', null, 'pp ' + st); d.appendChild(el('b', String(p.count)));
       d.appendChild(el('span', st.charAt(0).toUpperCase() + st.slice(1)));
-      var v = Object.keys(p.byCurrency).map(function (c) { return c + ' ' + Quote.show(p.byCurrency[c], Quote.DECIMALS[c] != null ? Quote.DECIMALS[c] : 2); }).join(' · ');
+      var v = Object.keys(p.byCurrency).map(function (c) { return Quote.label(c) + ' ' + Quote.show(p.byCurrency[c], Quote.DECIMALS[c] != null ? Quote.DECIMALS[c] : 2); }).join(' · ');
       if (v) d.appendChild(el('small', v)); pb.appendChild(d);
     });
     var ul = $('saved'); ul.innerHTML = '';
@@ -138,7 +138,7 @@
     if (!rows.length) ul.appendChild(el('li', all.length ? 'Nothing matches.' : 'Saved quotations and invoices show here.', 'muted'));
     rows.forEach(function (r) {
       var t = Quote.totals({ currency: r.cur, vatPercent: r.vat, discountPercent: r.disc, items: r.items }), li = el('li'), info = el('div');
-      info.appendChild(el('b', r.qNo)); info.appendChild(el('span', ' · ' + ((r.client || '').split('\n')[0] || 'No client') + ' · ' + r.cur + ' ' + Quote.show(t.total, t.decimals)));
+      info.appendChild(el('b', r.qNo)); info.appendChild(el('span', ' · ' + ((r.client || '').split('\n')[0] || 'No client') + ' · ' + Quote.label(r.cur) + ' ' + Quote.show(t.total, t.decimals)));
       var dl = r.kind !== 'invoice' && r.status !== 'accepted' && r.status !== 'declined' ? Quote.daysLeft(r.qValid, today()) : null;
       info.appendChild(el('small', ' ' + (Quote.KINDS[r.kind] || Quote.KINDS.quote).en.toLowerCase() + ' · ' + (r.status || 'draft') + (dl != null ? (dl < 0 ? ' · expired' : dl <= 3 ? ' · expires in ' + dl + ' day' + (dl === 1 ? '' : 's') : '') : ''), 'tag'));
       var bo = el('button', 'Open'); bo.type = 'button'; bo.onclick = function () { openRec(r); window.scrollTo(0, 0); };

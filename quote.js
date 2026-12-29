@@ -4,6 +4,8 @@
   else root.Quote = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
+  /** currency shown to people: RO for the Omani rial */
+  function label(cur) { return cur === 'OMR' ? 'RO' : cur; }
   var DECIMALS = { OMR: 3, AED: 2, SAR: 2, QAR: 2, BHD: 3, KWD: 3, USD: 2 };
 
   function minor(x, d) { var n = Number(x); return isFinite(n) ? Math.round(n * Math.pow(10, d)) : 0; }
@@ -80,10 +82,10 @@
   function asText(rec) {
     var t = totals({ currency: rec.cur, vatPercent: rec.vat, discountPercent: rec.disc, items: rec.items }), s = function (m) { return show(m, t.decimals); }, k = KINDS[rec.kind] || KINDS.quote;
     var L = [k.en.charAt(0) + k.en.slice(1).toLowerCase() + ' ' + rec.qNo + (rec.sName ? ' from ' + rec.sName : ''), 'Date: ' + rec.qDate + (rec.kind === 'invoice' ? '' : ' · Valid until: ' + rec.qValid), ''];
-    t.lines.forEach(function (l, i) { L.push((i + 1) + '. ' + (l.description || 'Item') + ' · ' + l.qty + (l.unitName ? ' ' + l.unitName : '') + ' × ' + s(l.unit) + ' = ' + rec.cur + ' ' + s(l.net)); });
-    L.push('', 'Subtotal: ' + rec.cur + ' ' + s(t.gross));
-    if (t.discount) L.push('Discount: − ' + rec.cur + ' ' + s(t.discount));
-    L.push('VAT (' + (rec.vat || 0) + '%): ' + rec.cur + ' ' + s(t.vat), 'Total: ' + rec.cur + ' ' + s(t.total));
+    t.lines.forEach(function (l, i) { L.push((i + 1) + '. ' + (l.description || 'Item') + ' · ' + l.qty + (l.unitName ? ' ' + l.unitName : '') + ' × ' + s(l.unit) + ' = ' + label(rec.cur) + ' ' + s(l.net)); });
+    L.push('', 'Subtotal: ' + label(rec.cur) + ' ' + s(t.gross));
+    if (t.discount) L.push('Discount: − ' + label(rec.cur) + ' ' + s(t.discount));
+    L.push('VAT (' + (rec.vat || 0) + '%): ' + label(rec.cur) + ' ' + s(t.vat), 'Total: ' + label(rec.cur) + ' ' + s(t.total));
     return L.join('\n');
   }
   /** Items as CSV. */
@@ -98,5 +100,5 @@
     if (!validUntil) return null; return Math.round((p(validUntil) - p(today)) / 86400000);
   }
 
-  return { KINDS: KINDS, STATUSES: STATUSES, upsert: upsert, searchSaved: searchSaved, pipeline: pipeline, convert: convert, asText: asText, itemsCsv: itemsCsv, daysLeft: daysLeft, DECIMALS: DECIMALS, totals: totals, show: show, minor: minor, nextNumber: nextNumber };
+  return { label: label, KINDS: KINDS, STATUSES: STATUSES, upsert: upsert, searchSaved: searchSaved, pipeline: pipeline, convert: convert, asText: asText, itemsCsv: itemsCsv, daysLeft: daysLeft, DECIMALS: DECIMALS, totals: totals, show: show, minor: minor, nextNumber: nextNumber };
 });
